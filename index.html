@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="NguyenMinhChiDev - Digital technology ecosystem">
+  <title>NguyenMinhChiDev — Digital Technology</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">N</span><span>NguyenMinhChi<span class="blue">Dev</span><small>DIGITAL ECOSYSTEM</small></span></a>
+    <div class="side-label">MENU CHÍNH</div>
+    <nav class="side-nav">
+      <button class="nav-item active" data-page="home">⌂ <span>Tổng quan</span></button>
+      <button class="nav-item" data-page="services">▦ <span>Dịch vụ</span></button>
+      <button class="nav-item" data-page="orders">▤ <span>Đơn hàng</span></button>
+      <button class="nav-item" data-page="wallet">◈ <span>Ví tài khoản</span></button>
+      <button class="nav-item" data-page="support">✉ <span>Hỗ trợ</span></button>
+      <button class="nav-item" data-page="docs">⌘ <span>Tài liệu API</span></button>
+    </nav>
+    <div class="side-label">TÀI KHOẢN</div>
+    <nav class="side-nav">
+      <button class="nav-item" data-page="profile">◎ <span>Hồ sơ cá nhân</span></button>
+      <button class="nav-item admin-only" data-page="admin" hidden>⚙ <span>Quản trị</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span>Hệ thống hoạt động</span><small>v1.0.0</small></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <div><div class="eyebrow" id="crumb">DASHBOARD / OVERVIEW</div><h1 id="pageTitle">Tổng quan</h1></div>
+      <div class="top-actions"><span class="online-pill"><i></i> Online</span><button class="user-chip" id="accountButton"><span class="avatar" id="avatar">G</span><span id="userLabel">Khách</span>⌄</button></div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="welcome panel">
+        <div><span class="tag">✦ DIGITAL TECHNOLOGY ECOSYSTEM</span><h2>Chào mừng đến với<br><span class="gradient">NguyenMinhChiDev.</span></h2><p>Một nền tảng công nghệ gọn gàng, hiện đại dành cho hành trình phát triển dự án của bạn.</p><div class="actions"><button class="btn primary" data-goto="services">Khám phá dịch vụ <b>→</b></button><button class="btn ghost" data-goto="docs">Xem tài liệu</button></div></div>
+        <div class="hero-orb"><div class="orb-core">N<span>MC</span></div><i class="orbit orbit-a"></i><i class="orbit orbit-b"></i><i class="orbit orbit-c"></i></div>
+      </div>
+      <div class="stat-grid">
+        <article class="stat-card"><span class="stat-icon">▦</span><span class="muted">Dịch vụ đang có</span><strong id="statServices">6</strong><small>Danh mục dịch vụ</small></article>
+        <article class="stat-card"><span class="stat-icon">▤</span><span class="muted">Đơn hàng của tôi</span><strong id="statOrders">0</strong><small>Tổng đơn đã tạo</small></article>
+        <article class="stat-card"><span class="stat-icon">◈</span><span class="muted">Số dư demo</span><strong id="statBalance">0đ</strong><small>Ví thử nghiệm</small></article>
+        <article class="stat-card"><span class="stat-icon">✉</span><span class="muted">Yêu cầu hỗ trợ</span><strong id="statTickets">0</strong><small>Phiếu hỗ trợ</small></article>
+      </div>
+      <div class="section-row"><div><div class="eyebrow">EXPLORE</div><h2>Dịch vụ nổi bật</h2></div><button class="text-btn" data-goto="services">Xem tất cả →</button></div>
+      <div class="service-grid" id="featuredServices"></div>
+      <div class="notice"><span>ⓘ</span><div><b>Thông tin bản thử nghiệm</b><p>Dữ liệu hiện được lưu trên trình duyệt của thiết bị. Chưa có thanh toán thật hoặc đồng bộ tài khoản giữa các thiết bị.</p></div></div>
+    </section>
+
+    <section class="page" id="page-services"><div class="section-row"><div><div class="eyebrow">CATALOG</div><h2>Danh mục dịch vụ</h2><p class="muted">Chọn một dịch vụ để xem thông tin và tạo yêu cầu.</p></div></div><div class="service-grid" id="allServices"></div></section>
+    <section class="page" id="page-orders"><div class="section-row"><div><div class="eyebrow">PURCHASE HISTORY</div><h2>Đơn hàng</h2><p class="muted">Theo dõi các yêu cầu dịch vụ của bạn.</p></div></div><div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Mã đơn</th><th>Dịch vụ</th><th>Thời gian</th><th>Trạng thái</th></tr></thead><tbody id="ordersTable"></tbody></table></div></div></section>
+    <section class="page" id="page-wallet"><div class="section-row"><div><div class="eyebrow">WALLET</div><h2>Ví tài khoản</h2><p class="muted">Khu vực số dư và lịch sử giao dịch mẫu.</p></div></div><div class="wallet-card"><span>SỐ DƯ HIỆN TẠI · DEMO</span><strong id="walletBalance">0đ</strong><p>Không phải số dư tiền thật. Chức năng nạp/rút chưa được kết nối.</p></div><div class="panel table-panel"><h3>Lịch sử giao dịch</h3><div class="empty">Chưa có giao dịch nào.</div></div></section>
+    <section class="page" id="page-support"><div class="section-row"><div><div class="eyebrow">HELP CENTER</div><h2>Trung tâm hỗ trợ</h2><p class="muted">Gửi câu hỏi hoặc yêu cầu trợ giúp.</p></div></div><div class="two-col"><form class="panel form-card" id="ticketForm"><h3>Tạo yêu cầu hỗ trợ</h3><label>Tiêu đề<input name="title" required maxlength="90" placeholder="Bạn cần hỗ trợ vấn đề gì?"></label><label>Nội dung<textarea name="message" required rows="5" placeholder="Mô tả chi tiết yêu cầu..."></textarea></label><button class="btn primary">Gửi yêu cầu</button></form><div class="panel form-card"><h3>Yêu cầu của bạn</h3><div id="ticketList" class="stack empty">Chưa có yêu cầu hỗ trợ.</div></div></div></section>
+    <section class="page" id="page-docs"><div class="section-row"><div><div class="eyebrow">DEVELOPER CENTER</div><h2>Tài liệu API</h2><p class="muted">Khu vực tài liệu tích hợp dành cho nhà phát triển.</p></div></div><div class="panel docs"><span class="tag">API COMING SOON</span><h3>Developer API</h3><p>API sẽ được mở sau khi cấu hình backend, xác thực ứng dụng và giới hạn truy cập.</p><pre><code>GET /api/v1/services
+Authorization: Bearer YOUR_API_KEY</code></pre><div class="notice"><span>🔐</span><div><b>Bảo mật khóa API</b><p>Không chia sẻ secret key trong mã frontend hoặc kho mã công khai.</p></div></div></div></section>
+    <section class="page" id="page-profile"><div class="section-row"><div><div class="eyebrow">YOUR ACCOUNT</div><h2>Hồ sơ cá nhân</h2></div></div><div class="panel form-card profile-card"><div class="avatar big" id="profileAvatar">G</div><form id="profileForm"><label>Tên hiển thị<input name="name" id="profileName" maxlength="60" placeholder="Tên của bạn"></label><label>Email<input name="email" id="profileEmail" type="email" placeholder="email@example.com" disabled></label><button class="btn primary">Lưu hồ sơ</button></form><button class="btn danger" id="logoutButton">Đăng xuất</button></div></section>
+    <section class="page" id="page-admin"><div class="section-row"><div><div class="eyebrow">ADMINISTRATION</div><h2>Quản trị hệ thống</h2><p class="muted">Bảng điều khiển mẫu — cần phân quyền máy chủ trước khi đưa lên mạng.</p></div></div><div class="stat-grid"><article class="stat-card"><span class="muted">Người dùng trên thiết bị</span><strong id="adminUsers">1</strong></article><article class="stat-card"><span class="muted">Tổng đơn demo</span><strong id="adminOrders">0</strong></article><article class="stat-card"><span class="muted">Phiếu hỗ trợ</span><strong id="adminTickets">0</strong></article><article class="stat-card"><span class="muted">Dịch vụ</span><strong>6</strong></article></div><div class="panel form-card"><h3>Quản lý dịch vụ mẫu</h3><p class="muted">Trong bản triển khai thật, thay đổi này phải được lưu ở database và chỉ admin đã xác thực mới được phép thao tác.</p><div id="adminServiceList" class="stack"></div></div></section>
+
+    <footer>© 2026 <b>NguyenMinhChiDev</b>. All rights reserved. <span>Built for developers.</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="authModal"><div class="modal"><button class="close" data-close="authModal">×</button><span class="tag">WELCOME</span><h2>Đăng nhập tài khoản</h2><p class="muted">Bản demo cục bộ, chưa xác thực qua máy chủ.</p><form id="authForm"><label>Tên hiển thị<input name="name" required placeholder="Nguyễn Minh Chí"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><div class="modal-actions"><button class="btn primary">Tiếp tục ở chế độ demo</button></div></form></div></div>
+<div class="modal-backdrop" id="serviceModal"><div class="modal"><button class="close" data-close="serviceModal">×</button><span class="tag">SERVICE DETAIL</span><h2 id="modalServiceName">Dịch vụ</h2><p class="muted" id="modalServiceDesc"></p><div class="modal-price" id="modalServicePrice">Liên hệ</div><form id="orderForm"><input type="hidden" name="serviceId"><label>Ghi chú / yêu cầu<textarea name="note" rows="3" placeholder="Mô tả nhu cầu của bạn"></textarea></label><button class="btn primary">Tạo yêu cầu dịch vụ</button></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
